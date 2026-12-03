@@ -92,8 +92,11 @@ dccmcp marketplace add dcc-mcp/dcc-asset-google-scanned-objects
 dccmcp marketplace install dcc-asset-google-scanned-objects
 ```
 
-Downloads can replace an existing file with the same target name in `output_dir`.
-Choose a separate output directory when retaining an existing file.
+Downloads can replace existing files and can leave earlier files behind if a
+later download fails. The downloader does not validate that the supplied model
+name or upstream file paths remain inside `output_dir`; use trusted model names
+and paths. The file list is fetched again during download, so an earlier listing
+is not a containment guarantee.
 
 ## Tools
 
@@ -104,5 +107,6 @@ Choose a separate output directory when retaining an existing file.
 ## License Notes
 
 This wrapper is MIT licensed. Google Scanned Objects are distributed through
-Gazebo Fuel under Creative Commons Attribution 4.0 International. Keep
-attribution and source metadata with downloaded assets.
+Gazebo Fuel under Creative Commons Attribution 4.0 International. The download
+result attaches a fixed license notice without checking each model's terms;
+verify the model's license and retain its attribution and source metadata.
